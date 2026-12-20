@@ -21,13 +21,14 @@ Donations by eTransfer: payments@chederchabad.com. Every gift, of any amount, ge
 
 ## How the files are organized
 
-- `index.html` is the page itself. It is small and loads the rest.
-- Large files (the program, the book data, the book covers and the photos) are stored in pieces of under 60 KB inside the `parts` folder, so they can be updated one small piece at a time. The page puts the pieces back together when it loads.
+- `index.html` is the page itself.
+- `wish_covers.json` and `inv_covers.json` hold the book covers. The page loads them only when they are needed.
+- `img` holds the logos and photos.
 - Nothing private is stored here: no donor records, no family information, and no passwords.
 
 ## Updating
 
-Changes are made by Claude on behalf of the school and pushed here directly. If you edit a file by hand, note that the pieces in `parts` are generated, so editing one piece alone can break the page.
+Changes are made by Claude on behalf of the school and pushed here directly. The files are generated from Claude's working copy, so a hand edit here may be overwritten by the next update.
 
 ## Privacy and safety
 
