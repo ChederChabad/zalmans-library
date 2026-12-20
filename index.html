@@ -476,7 +476,8 @@ footer h2{font-size:clamp(26px,3.6vw,36px)}footer p{margin:6px 0 0;opacity:.85}
 .modal.on{display:flex}
 /* embedded in chederchabad.com: fixed layers follow the part of the frame that is on screen */
 html.emb .modal{inset:auto 0 auto 0;top:var(--vt,0px);height:var(--vh,100vh)}
-html.emb .note{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 120px)}
+html.emb .note{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 120px);transform:none;opacity:0;pointer-events:none;transition:opacity .3s}
+html.emb .note.on{opacity:1;pointer-events:auto}
 html.emb nav{position:relative}
 
 .box{background:var(--card);color:var(--ink);border-radius:26px;max-width:480px;width:100%;padding:28px;box-shadow:0 24px 60px #0006}
