@@ -474,6 +474,11 @@ footer h2{font-size:clamp(26px,3.6vw,36px)}footer p{margin:6px 0 0;opacity:.85}
 <style>
 .modal{position:fixed;inset:0;background:#0b1030b3;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 .modal.on{display:flex}
+/* embedded in chederchabad.com: fixed layers follow the part of the frame that is on screen */
+html.emb .modal{inset:auto 0 auto 0;top:var(--vt,0px);height:var(--vh,100vh)}
+html.emb .note{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 120px)}
+html.emb nav{position:relative}
+
 .box{background:var(--card);color:var(--ink);border-radius:26px;max-width:480px;width:100%;padding:28px;box-shadow:0 24px 60px #0006}
 .box small{font-weight:800;color:var(--coral)}
 .box h3{font-size:26px;margin:4px 0 6px}
@@ -690,6 +695,17 @@ function route(){let h=location.hash.slice(1);if(h==='testdonations')h='campaign
  $('links').classList.remove('open');
  if(VIEWS.includes(h)||!h)scrollTo(0,0);else{const t=document.getElementById(h);if(t)t.scrollIntoView()}}
 addEventListener('hashchange',route);const needCov=()=>{if(/^#(wishlist|wish|library|share|suggest|used)$/.test(location.hash))loadWCov()};addEventListener('hashchange',needCov);setTimeout(needCov,0);addEventListener('hashchange',()=>{if(location.hash==='#library'){loadICov()}});route();if(location.hash==='#library')loadICov();
+
+// when shown inside chederchabad.com, size the frame to fit and keep pop-ups on screen
+const EMB=window.top!==window;
+if(EMB){document.documentElement.classList.add('emb');
+ const post=m=>parent.postMessage(Object.assign({zl:1},m),'*');
+ let lastH=0;const sz=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>2){lastH=h;post({h})}};
+ new ResizeObserver(sz).observe(document.body);addEventListener('load',sz);setInterval(sz,1500);
+ addEventListener('message',e=>{const d=e.data;if(d&&d.zlv){const r=document.documentElement.style;r.setProperty('--vt',Math.max(0,d.top)+'px');r.setProperty('--vh',d.vh+'px')}});
+ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)||!h)post({top:1});else{const t=document.getElementById(h);if(t)post({top:1,y:t.getBoundingClientRect().top+scrollY})}});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&/^(https?:|mailto:|tel:)/.test(a.getAttribute('href'))&&!a.target)a.target='_blank'},true);
+}
 $('menu').addEventListener('click',()=>{const o=$('links').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
 // forms: compose an email to FORM_EMAIL
 document.querySelectorAll('form.card').forEach(fm=>fm.addEventListener('submit',e=>{e.preventDefault();
