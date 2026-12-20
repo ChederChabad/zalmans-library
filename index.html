@@ -552,7 +552,7 @@ const FURN=[['g',180,'Sponsor a bean bag','A comfy bean bag for curling up with 
 ['g',1200,'Sponsor a couch','A couch for the reading corner, with a dedication plaque on it.','couch','#ff9f43'],
 ['g',1500,'Sponsor a reading table','A reading table with four chairs, with a dedication plaque on the table.','table','#ff7eb6'],
 ['g',8000,'Furnish the whole library room','All the furniture in the new room: couches, tables, chairs, bean bags and the art on the walls. A sign at the door will say who furnished the room.','room','#18204a']];
-function bookFor(t){if(!t)return null;const q=t.toLowerCase().trim();return W.find(b=>b.t.toLowerCase()===q)||sfind(q,W,wtxt,wttl,1.5)[0]||null}
+function bookFor(t){if(!t)return null;const q=t.toLowerCase().trim();return W.find(b=>b.t.toLowerCase()===q)||W.filter(b=>b.t.toLowerCase().startsWith(q)).sort((a,b)=>a.t.length-b.t.length)[0]||sfind(q,W,wtxt,wttl,1.5)[0]||null}
 function dcard(d){const b=d.b,im=b&&(b.img||(b.ci!=null&&WCOV[b.ci]));return `<div class="dn">${b?(im?`<img src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}">`:`<div class="dc">📘</div>`):`<div class="dc">♥</div>`}<div><b>${esc(d.n)}</b><span class="da">${fmtC(d.a)}</span>${d.bt?`<small>sponsored ${esc(b?b.t:d.bt)}</small>`:''}</div></div>`}
 function paintProg(){$('raised').textContent=fmt(RAISED);
 requestAnimationFrame(()=>{$('fill').style.width='calc('+Math.max(Math.min(RAISED/GOAL,1)*100,3)+'% - 12px)'});
