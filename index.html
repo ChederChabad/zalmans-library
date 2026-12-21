@@ -520,14 +520,14 @@ html.emb nav{position:relative}
  <label for="ded">Dedication (optional)</label>
  <input id="ded" maxlength="80" placeholder="e.g. In honour of Mendel's bar mitzvah">
  <ol id="msteps"></ol>
- <div class="acts"><a class="btn go" id="mgo" href="#">Continue to donate</a><button class="btn x" id="mx" type="button">Cancel</button></div>
+ <div class="acts"><a class="btn go" id="mgo" href="#" target="_blank" rel="noopener">Continue to donate</a><button class="btn x" id="mx" type="button">Cancel</button></div>
 </div></div>
 <div class="note" id="note" role="status"></div>
 
 <script>
 {
 // ---- EDIT THESE ----
-const DONATE_URL = "";   // the school's donation page link
+const DONATE_URL = "https://app.schoolset.io/public/donation/34/camnbrtu5yisq5n4";   // the school's donation page link
 const AMOUNT_PARAM = ""; // if that page accepts an amount in the link (e.g. "amount"), put its name here
 const FORM_EMAIL = "office@chederchabad.com";   // where form submissions go
 const MEMBERSHIP_URL = ""; // SchoolSet membership form link
@@ -762,11 +762,11 @@ const link=()=>!DONATE_URL?'#':(AMOUNT_PARAM&&cur.amt?DONATE_URL+(DONATE_URL.inc
 document.addEventListener('click',e=>{const a=e.target.closest('.give');if(!a)return;e.preventDefault();
  cur={what:a.dataset.what,amt:+a.dataset.amt||0};
  $('mt').textContent=cur.what.replace(/^Sponsor: /,'');$('ma').textContent=cur.amt?fmtC(cur.amt)+' CAD':'Any amount';
- $('msteps').innerHTML=(cur.amt&&!AMOUNT_PARAM?`<li>On the next page, enter <b>${fmtC(cur.amt)}</b>.</li>`:cur.amt?'<li>The amount is filled in for you on the next page.</li>':'<li>On the next page, enter any amount you like.</li>')+'<li>When you press Continue, we copy the book name and your dedication. <b>Paste it into the note / dedication box</b> so we know which book is yours.</li>';
+ $('msteps').innerHTML='<li>Press Continue. We copy the details for you and open our secure donation page.</li><li>Press <b>Donate now</b>, fill in your name and email, and <b>paste into the "Message or dedication" box</b> so we know what your gift is for.</li>'+(cur.amt?`<li>On the next step, enter <b>${fmtC(cur.amt)}</b>.</li>`:'<li>On the next step, enter any amount you like.</li>');
  $('mgo').href=link();$('modal').classList.add('on');$('ded').focus()});
 $('ded').addEventListener('input',()=>{$('mgo').href=link()});
 $('mgo').addEventListener('click',async e=>{const n=$('note');
- try{await navigator.clipboard.writeText(note());n.textContent='Copied: "'+note()+'". Paste it into the note on the donation page.'}catch{ n.textContent='Please write "'+note()+'" in the note on the donation page.'}
+ try{await navigator.clipboard.writeText(note());n.textContent='Copied: "'+note()+'". Paste it into the "Message or dedication" box.'}catch{ n.textContent='Please write "'+note()+'" in the "Message or dedication" box.'}
  if(!DONATE_URL){e.preventDefault();n.textContent='Online giving opens soon. Please check back to complete your gift.'}
  n.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>n.classList.remove('on'),6000);$('modal').classList.remove('on')});
 const close=()=>$('modal').classList.remove('on');
