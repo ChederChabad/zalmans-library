@@ -414,7 +414,10 @@ form .btn{background:var(--coral);color:#fff;justify-self:start}
 .ib .more span{display:block}
 .ib .more .pb{font-size:11.5px;color:#6b7393;font-weight:700}
 .ib .more .ds{margin:4px 0 6px;font-size:12.5px;line-height:1.35;color:#2a3050;text-align:left}
-.ib.open{grid-column:span 2}
+.ib.open{grid-column:span 2;display:grid;grid-template-columns:42% 1fr;column-gap:10px;align-items:start;text-align:left}
+.ib.open>img,.ib.open>.nc{grid-row:1 / span 3;margin:0}
+.ib.open>b,.ib.open>em,.ib.open>.more{grid-column:2}
+.ib.open em.ag{justify-self:start}
 .ib.open{background:#fff;box-shadow:0 6px 18px #18204a22}
 .ib.open .more{display:block}
 
