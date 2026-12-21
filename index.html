@@ -407,6 +407,8 @@ form .btn{background:var(--coral);color:#fff;justify-self:start}
 .ib img,.ib .nc{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 3px 0 #18204a22;background:var(--card);display:block;margin-bottom:6px}
 .ib .nc{display:grid;place-items:center;padding:8px;color:#18204a;font-weight:800;font-size:12px}
 .ib b{display:block;font-weight:800}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#raised.pop{display:inline-block;animation:pop .7s ease}
 .ib{cursor:pointer;border-radius:12px;padding:4px;transition:background .15s}
 .ib:hover,.ib:focus{background:#ffffff99;outline:none}
 .ib em.ag{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#18204a;background:#ffd25a;border-radius:999px;padding:1px 8px;margin-top:4px}
@@ -586,8 +588,13 @@ const dn=$('donors'),hero=document.querySelector('header[data-view=campaign]');i
 paintProg();
 // read the donations sheet (Name, Amount); blank or "anonymous" names count but aren't listed
 function csvRows(s){const rows=[];let r=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c=='"'&&s[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
-function useDonations(rows){let sum=0;const list=[];rows.slice(1).forEach(([n,a,bt])=>{const v=parseFloat(String(a||'').replace(/[^0-9.\-]/g,''));n=(n||'').trim();bt=(bt||'').trim();if(!isFinite(v)||v<=0||(/^test/i.test(n)&&location.hash!=='#testdonations'))return;sum+=v;const b=bookFor(bt);if(b)b.spons=1;list.push({n:n&&!/^anon/i.test(n)?n:'Anonymous',a:v,bt,b})});RAISED=Math.round(sum);DONORS=list.reverse();paintProg();if(DONORS.some(d=>d.b)){loadWCov()}draw()}
-if(SHEET_ID){fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(s=>useDonations(csvRows(s))).catch(()=>{})}
+let LASTSIG='';function useDonations(rows){const sig=JSON.stringify(rows)+location.hash.includes('testdonations');if(sig===LASTSIG)return;LASTSIG=sig;let sum=0;const list=[];const prevSp=W.filter(b=>b.spons).map(b=>b.t).join('|');W.forEach(b=>{b.spons=0});rows.slice(1).forEach(([n,a,bt])=>{const v=parseFloat(String(a||'').replace(/[^0-9.\-]/g,''));n=(n||'').trim();bt=(bt||'').trim();if(!isFinite(v)||v<=0||(/^test/i.test(n)&&location.hash!=='#testdonations'))return;sum+=v;const b=bookFor(bt);if(b)b.spons=1;list.push({n:n&&!/^anon/i.test(n)?n:'Anonymous',a:v,bt,b})});const grew=RAISED&&Math.round(sum)>RAISED;RAISED=Math.round(sum);DONORS=list.reverse();if(DONORS.some(d=>d.b)){loadWCov()}paintProg();if(grew){const r=$('raised');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')}if(W.filter(b=>b.spons).map(b=>b.t).join('|')!==prevSp)draw()}
+function pullSheet(){if(!SHEET_ID)return;fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(s=>useDonations(csvRows(s))).catch(()=>{})}
+pullSheet();
+// keep checking for new gifts while the page is open: every 20 seconds, and right away when someone comes back to the tab
+setInterval(()=>{if(document.visibilityState==='visible')pullSheet()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullSheet()});
+addEventListener('hashchange',()=>{if(/testdonations/.test(location.hash)||LASTSIG.endsWith('true'))pullSheet()});
 // icons
 const I={
  book:c=>`<svg viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="48" rx="5" fill="#18204a"/><rect x="14" y="8" width="8" height="48" rx="3" fill="#0002"/><rect x="26" y="18" width="18" height="5" rx="2" fill="#fff"/></svg>`,
