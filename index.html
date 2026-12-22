@@ -348,6 +348,8 @@ details p{margin:0 0 18px}
 .cover{height:100px;border-radius:6px 12px 12px 6px;position:relative;box-shadow:inset 7px 0 0 #0000002a,0 4px 10px #0002;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;font:800 12px Nunito,sans-serif}
 .cover::before{content:"";position:absolute;left:14px;right:8px;top:14px;height:20px;border-radius:4px;background:#ffffff44}
 .cv{width:70px;height:104px;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:0 4px 10px #0003;background:#fff}
+.book.taken{background:#eef0f6;box-shadow:none}.book.taken .cv,.book.taken .cover{opacity:.55}
+.book .btn.gone{background:#d9dde9;color:#18204a;cursor:default;pointer-events:none}
 .book h3{font:800 18px/1.15 "Baloo 2",sans-serif;margin-bottom:4px}
 .book p{margin:0 0 10px;font-size:15px;color:var(--mute)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700;margin-bottom:12px}
@@ -577,6 +579,9 @@ const FURN=[['g',180,'Sponsor a bean bag','A comfy bean bag for curling up with 
 ['g',1500,'Sponsor a reading table','A reading table with four chairs, with a dedication plaque on the table.','table','#ff7eb6'],
 ['g',8000,'Furnish the whole library room','All the furniture in the new room: couches, tables, chairs, bean bags and the art on the walls. A sign at the door will say who furnished the room.','room','#18204a']];
 function bookFor(t){if(!t)return null;const q=t.toLowerCase().trim();return W.find(b=>b.t.toLowerCase()===q)||W.filter(b=>b.t.toLowerCase().startsWith(q)).sort((a,b)=>a.t.length-b.t.length)[0]||sfind(q,W,wtxt,wttl,1.5)[0]||null}
+// a book is locked only on a sure match: its full title, or the start of exactly one title
+const tkey=t=>String(t||'').toLowerCase().replace(/^.*?sponsor:\s*/,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').trim();
+function sureBook(t){const q=tkey(t);if(!q)return null;const e=W.filter(b=>tkey(b.t)===q);if(e.length)return e[0];if(q.length<6)return null;const s=W.filter(b=>tkey(b.t).startsWith(q));return s.length===1?s[0]:null}
 function dcard(d){const b=d.b,im=b&&(b.img||(b.ci!=null&&WCOV[b.ci]));return `<div class="dn">${b?(im?`<img src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}">`:`<div class="dc">📘</div>`):`<div class="dc">♥</div>`}<div><b>${esc(d.n)}</b><span class="da">${fmtC(d.a)}</span>${d.bt?`<small>sponsored ${esc(b?b.t:d.bt)}</small>`:''}</div></div>`}
 function paintProg(){$('raised').textContent=fmt(RAISED);
 requestAnimationFrame(()=>{$('fill').style.width='calc('+Math.max(Math.min(RAISED/GOAL,1)*100,3)+'% - 12px)'});
@@ -588,7 +593,7 @@ const dn=$('donors'),hero=document.querySelector('header[data-view=campaign]');i
 paintProg();
 // read the donations sheet (Name, Amount); blank or "anonymous" names count but aren't listed
 function csvRows(s){const rows=[];let r=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c=='"'&&s[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
-let LASTSIG='';function useDonations(rows){const sig=JSON.stringify(rows)+location.hash.includes('testdonations');if(sig===LASTSIG)return;LASTSIG=sig;let sum=0;const list=[];const prevSp=W.filter(b=>b.spons).map(b=>b.t).join('|');W.forEach(b=>{b.spons=0});rows.slice(1).forEach(([n,a,bt])=>{const v=parseFloat(String(a||'').replace(/[^0-9.\-]/g,''));n=(n||'').trim();bt=(bt||'').trim();if(!isFinite(v)||v<=0||(/^test/i.test(n)&&location.hash!=='#testdonations'))return;sum+=v;const b=bookFor(bt);if(b)b.spons=1;list.push({n:n&&!/^anon/i.test(n)?n:'Anonymous',a:v,bt,b})});const grew=RAISED&&Math.round(sum)>RAISED;RAISED=Math.round(sum);DONORS=list.reverse();if(DONORS.some(d=>d.b)){loadWCov()}paintProg();if(grew){const r=$('raised');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')}if(W.filter(b=>b.spons).map(b=>b.t).join('|')!==prevSp)draw()}
+let LASTSIG='';function useDonations(rows){const sig=JSON.stringify(rows)+location.hash.includes('testdonations');if(sig===LASTSIG)return;LASTSIG=sig;let sum=0;const list=[];const prevSp=W.filter(b=>b.spons).map(b=>b.t).join('|');W.forEach(b=>{b.spons=0});rows.slice(1).forEach(([n,a,bt])=>{const v=parseFloat(String(a||'').replace(/[^0-9.\-]/g,''));n=(n||'').trim();bt=(bt||'').trim();if(!isFinite(v)||v<=0||(/^test/i.test(n)&&location.hash!=='#testdonations'))return;sum+=v;const b=sureBook(bt);if(b)b.spons=1;list.push({n:n&&!/^anon/i.test(n)?n:'Anonymous',a:v,bt,b})});const grew=RAISED&&Math.round(sum)>RAISED;RAISED=Math.round(sum);DONORS=list.reverse();if(DONORS.some(d=>d.b)){loadWCov()}paintProg();if(grew){const r=$('raised');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')}if(W.filter(b=>b.spons).map(b=>b.t).join('|')!==prevSp)draw()}
 function pullSheet(){if(!SHEET_ID)return;fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(s=>useDonations(csvRows(s))).catch(()=>{})}
 pullSheet();
 // keep checking for new gifts while the page is open: every 20 seconds, and right away when someone comes back to the tab
@@ -670,7 +675,7 @@ const paint=()=>document.querySelectorAll('#chips .chip').forEach(x=>x.style.bac
 function cats(){const have=CATS.filter(c=>W.some(b=>b.l===f&&b.k===c));if(fc!=='All'&&!have.includes(fc))fc='All';
  $('cats').innerHTML=['All',...have].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===fc}">${c}</button>`).join('');
  document.querySelectorAll('#cats .chip').forEach(x=>{x.style.background=x.dataset.c===fc?'#18204a':'';x.style.color=x.dataset.c===fc?'#fff':''})}
-const card=b=>{const im=b.img||(b.ci!=null&&WCOV[b.ci]);return `<article class="book">${im?`<img class="cv" src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}" loading="lazy">`:`<div class="cover" style="background:${PAL[(W.indexOf(b))%8]}">${esc(b.l)}</div>`}<div>${b.spons?'<span class="sp">Sponsored ✓</span>':''}<h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="meta"><span>Ages ${esc(b.a)}</span><span>${b.n} book${b.n>1?'s':''}</span></div><a class="btn give" href="#wishlist" data-what="${esc('Sponsor: '+b.t)}" data-amt="${b.amt}">Sponsor · ${b.amt?(b.est?'about ':'')+fmtC(b.amt):'any amount'}</a></div></article>`};
+const card=b=>{const im=b.img||(b.ci!=null&&WCOV[b.ci]);return `<article class="book${b.spons?' taken':''}">${im?`<img class="cv" src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}" loading="lazy">`:`<div class="cover" style="background:${PAL[(W.indexOf(b))%8]}">${esc(b.l)}</div>`}<div>${b.spons?'<span class="sp">Sponsored ✓</span>':''}<h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="meta"><span>Ages ${esc(b.a)}</span><span>${b.n} book${b.n>1?'s':''}</span></div>${b.spons?'<span class="btn gone">Already sponsored</span>':`<a class="btn give" href="#wishlist" data-what="${esc('Sponsor: '+b.t)}" data-amt="${b.amt}">Sponsor · ${b.amt?(b.est?'about ':'')+fmtC(b.amt):'any amount'}</a>`}</div></article>`};
 function draw(){
  const q=$('q').value.trim().toLowerCase();
  const L=q?sfind(q,W,wtxt,wttl):W.filter(b=>b.l===f&&(fc==='All'||b.k===fc));
@@ -757,15 +762,19 @@ $('m-go').addEventListener('click',e=>{if(MEMBERSHIP_URL){$('m-go').href=MEMBERS
 if(MEMBERSHIP_URL)$('m-go').href=MEMBERSHIP_URL;
 // sponsor dialog: copies the note, then opens the donation page
 let cur=null,tm;
+const isTaken=w=>/^Sponsor: /.test(w)&&W.some(b=>b.spons&&'Sponsor: '+b.t===w);
+const tellTaken=()=>{const n=$('note');n.textContent='Someone just sponsored that book. Please choose another one. Thank you!';n.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>n.classList.remove('on'),6000)};
 const note=()=>"Zalman's Library – "+cur.what+($('ded').value.trim()?" – "+$('ded').value.trim():"");
 const link=()=>!DONATE_URL?'#':(AMOUNT_PARAM&&cur.amt?DONATE_URL+(DONATE_URL.includes('?')?'&':'?')+AMOUNT_PARAM+'='+cur.amt:DONATE_URL);
 document.addEventListener('click',e=>{const a=e.target.closest('.give');if(!a)return;e.preventDefault();
+ if(isTaken(a.dataset.what)){draw();tellTaken();return}
  cur={what:a.dataset.what,amt:+a.dataset.amt||0};
  $('mt').textContent=cur.what.replace(/^Sponsor: /,'');$('ma').textContent=cur.amt?fmtC(cur.amt)+' CAD':'Any amount';
  $('msteps').innerHTML='<li>Press Continue. We copy the details for you and open our secure donation page.</li><li>Press <b>Donate now</b>. In "Full name", type <b>your name, not your email</b> (autofill sometimes mixes them up). It goes on your tax receipt and our sponsors list.</li><li><b>Paste into the "Message or dedication" box</b> so we know what your gift is for.</li>'+(cur.amt?`<li>On the next step, enter <b>${fmtC(cur.amt)}</b>.</li>`:'<li>On the next step, enter any amount you like.</li>');
  $('mgo').href=link();$('modal').classList.add('on');$('ded').focus()});
 $('ded').addEventListener('input',()=>{$('mgo').href=link()});
 $('mgo').addEventListener('click',async e=>{const n=$('note');
+ if(cur&&isTaken(cur.what)){e.preventDefault();$('modal').classList.remove('on');draw();tellTaken();return}
  try{await navigator.clipboard.writeText(note());n.textContent='Copied: "'+note()+'". Paste it into the "Message or dedication" box.'}catch{ n.textContent='Please write "'+note()+'" in the "Message or dedication" box.'}
  if(!DONATE_URL){e.preventDefault();n.textContent='Online giving opens soon. Please check back to complete your gift.'}
  n.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>n.classList.remove('on'),6000);$('modal').classList.remove('on')});
