@@ -762,7 +762,7 @@ const link=()=>!DONATE_URL?'#':(AMOUNT_PARAM&&cur.amt?DONATE_URL+(DONATE_URL.inc
 document.addEventListener('click',e=>{const a=e.target.closest('.give');if(!a)return;e.preventDefault();
  cur={what:a.dataset.what,amt:+a.dataset.amt||0};
  $('mt').textContent=cur.what.replace(/^Sponsor: /,'');$('ma').textContent=cur.amt?fmtC(cur.amt)+' CAD':'Any amount';
- $('msteps').innerHTML='<li>Press Continue. We copy the details for you and open our secure donation page.</li><li>Press <b>Donate now</b>, fill in your name and email, and <b>paste into the "Message or dedication" box</b> so we know what your gift is for.</li>'+(cur.amt?`<li>On the next step, enter <b>${fmtC(cur.amt)}</b>.</li>`:'<li>On the next step, enter any amount you like.</li>');
+ $('msteps').innerHTML='<li>Press Continue. We copy the details for you and open our secure donation page.</li><li>Press <b>Donate now</b>. In "Full name", type <b>your name, not your email</b> (autofill sometimes mixes them up). It goes on your tax receipt and our sponsors list.</li><li><b>Paste into the "Message or dedication" box</b> so we know what your gift is for.</li>'+(cur.amt?`<li>On the next step, enter <b>${fmtC(cur.amt)}</b>.</li>`:'<li>On the next step, enter any amount you like.</li>');
  $('mgo').href=link();$('modal').classList.add('on');$('ded').focus()});
 $('ded').addEventListener('input',()=>{$('mgo').href=link()});
 $('mgo').addEventListener('click',async e=>{const n=$('note');
