@@ -56,25 +56,26 @@ nav a.l.mob{display:none}
 .logos img{height:84px;width:auto;display:block}
 .ahero h1{font-size:clamp(44px,7vw,78px);font-weight:800}.ahero h1 em{font-style:normal;color:var(--sun)}
 .ahero p{font-size:19px;max-width:32em;opacity:.95;margin:14px 0 22px}
+.ahero p.inmem{font:800 clamp(21px,2.6vw,28px)/1.2 "Baloo 2",sans-serif;margin:8px 0 0;opacity:1}.ahero p.thx{font-size:16px;opacity:.85;margin-top:-10px}
 .ahero .row2{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.ahero .w{grid-template-columns:minmax(0,1fr)}.logos span{height:84px}.logos img{height:64px}}
-.vis{background:var(--deep);color:#fff;padding:76px 0}
+.vis{background:var(--deep);color:#fff;padding:56px 0}
 .vis .w{max-width:900px}
 .vis p{font-size:19px;opacity:.92;margin:16px 0 0}
 .vis blockquote{margin:28px 0 0;padding:22px 26px;border-radius:22px;background:#ffffff14;border-inline-start:6px solid var(--sun);font:700 22px/1.4 "Baloo 2",sans-serif}
-.lang{padding:76px 0}
+.lang{padding:56px 0}
 .lang .three div{color:#18204a}
 .lang .three h3{font-size:26px}
 .lang .three p{font-size:17px}
-.shelfrule{background:light-dark(#eef3ff,#141b3d);padding:76px 0}
+.shelfrule{background:light-dark(#eef3ff,#141b3d);padding:56px 0}
 .two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
 .two2 div{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 3px 0 #18204a14}
 .two2 h3{font-size:24px;margin-bottom:8px}
 .two2 ul{margin:0;padding-inline-start:20px}.two2 li{margin:6px 0}
-.room2{background:var(--mint);color:#08302a;padding:76px 0}
+.room2{background:var(--mint);color:#08302a;padding:56px 0}
 .room2 .three div{background:#ffffffd9;color:#18204a}
 .room2 p.lead2{color:#08302a}
-.go6{padding:76px 0}
+.go6{padding:56px 0}
 .cards6{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:26px}
 .cards6 a{display:block;text-decoration:none;border-radius:24px;padding:24px;color:#18204a;box-shadow:0 4px 0 #18204a1f;transition:transform .15s}
 .cards6 a:hover{transform:translateY(-3px)}
@@ -88,43 +89,25 @@ nav a.l.mob{display:none}
  <div>
   <div class="logos"><span><img src="img/logo.png" alt="Shmuel Zahavy Cheder Chabad logo"></span><span><img src="img/zlogo.webp" alt="Zalman's Library logo"></span></div>
   <h1>Zalman's <em>Library</em></h1>
-  <p>The library of Shmuel Zahavy Cheder Chabad in Thornhill, in memory of Zalman Borenstein, OBM. A place where our boys learn to love reading, in English, Yiddish and Lashon Kodesh.</p>
+  <p class="inmem">The library of Shmuel Zahavy Cheder Chabad, in memory of Zalman Borenstein, OBM</p>
+  <p>Zalman was a 4th-grade student at our cheder. The library carries his name, and every book we add brings it into the hands of the children who read them.</p>
+  <p class="thx">We are grateful to the Borenstein family for their support. The library is a nachas ruach to the Rebbe, in fulfillment of Mivtza Bayis Malei Sefarim.</p>
   <div class="row2"><a class="btn sun" href="#give">Donate</a><a class="btn white" href="#library">Browse our shelves</a></div>
  </div>
  <div class="pics"><img class="big" src="img/hero.webp" alt="A boy reading a library book at his desk"><img class="sm" src="img/read2.webp" alt="A child turning the pages of a picture book"></div>
 </div></header>
-<style>
-.mem{padding:72px 0}
-.mem .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.plate{background:var(--card);border-radius:28px;padding:36px;text-align:center;box-shadow:0 0 0 10px light-dark(#ffe9b0,#26306a),0 20px 40px #18204a1f;rotate:-2deg}
-.plate img{width:190px;margin-bottom:12px}
-.plate small{display:block;font-weight:700;color:var(--mute)}
-.plate b{display:block;font:800 30px/1.1 "Baloo 2",sans-serif;color:var(--blue);margin:6px 0}
-.mem p{font-size:19px;margin:16px 0 0;max-width:36em}
-@media(max-width:760px){.mem .w{grid-template-columns:minmax(0,1fr)}.plate{rotate:0deg}}
-</style>
-<section data-view="home" class="mem" id="zalman"><div class="w">
- <div class="plate"><img src="img/zlogo.webp" alt="The Zalman Children's Library logo"><small>This library is dedicated</small><b>In memory of Zalman Borenstein, OBM</b><small>Shmuel Zahavy Cheder Chabad</small></div>
- <div><h2>In memory of Zalman</h2>
- <p>Zalman was a 4th-grade student at our cheder who passed away a couple of years ago. Our library carries his name. Every book we add brings his name into the hands of the children who read them.</p>
- <p>We are grateful to the Borenstein family for their support in bringing the library to where it is today. The library is a nachas ruach to the Rebbe in fulfillment of Mivtza Bayis Malei Sefarim, and a zechus for everyone who has dedicated books in it.</p>
- <p class="soon">More about Zalman, a photo, and the story of how the library opened are coming soon.</p></div>
-</div></section>
 <section data-view="home" class="vis" id="purpose"><div class="w">
  <h2>Why a library? Because reading builds language.</h2>
- <p>B'ezras Hashem, Zalman's Library is growing: in space, with a room big enough for a whole class to come in for library time, and in books, in more languages and on more subjects.</p>
- <p>This year, with our new Hanhala, a big focus across the cheder is literacy: our boys' reading, writing and basic language. Language means understanding. It means reading. It means writing. And it means being able to process, to express, to put sentences together, and to broaden their minds in the most basic ways.</p>
- <p>We believe strongly that reading is a big part of that. In our day, with so much screen time and everything so quick, boys need to get used to reading: to immerse themselves in an idea, in a story. That is why we focus on full, age-appropriate books, and keep comics to as few as possible.</p>
- <blockquote>The library is not only a nice place to spend recess. As a place of reading, it is a big part of our educational vision of strengthening literacy across the cheder.</blockquote>
+ <p>This year, with our new Hanhala, a big focus across the cheder is literacy: understanding, reading, writing, and being able to express an idea.</p>
+ <p>Today everything is quick and on a screen. Boys need to get used to immersing themselves in a story. That is why we choose full, age-appropriate books and keep comics to a few.</p>
 </div></section>
 
 <section data-view="home" class="lang"><div class="w">
  <h2>Three languages, one goal</h2>
- <p class="lead2">Every language on our shelves is there for a reason.</p>
- <div class="three">
-  <div style="background:var(--sky)"><h3>English</h3><p>Real books with real toichen: chassidishe stories, the lives of Tannaim, Amoraim and Gedolei Yisrael, Jewish history, and good novels, so boys read for hours and grow as readers.</p></div>
-  <div style="background:var(--sun)"><h3>Yiddish</h3><p>To strengthen the real processing of the Yiddish language. Not just words and sentences here and there: boys in Yiddish class get the chance to really advance, from simple picture books with big letters for the younger grades to richer books for the older boys.</p></div>
-  <div style="background:var(--coral);color:#fff"><h3 style="color:#fff">Lashon Kodesh</h3><p style="color:#fff">Experience has shown that boys in grades 3 and 4 who start reading simple Hebrew books advance incredibly in understanding Lashon Kodesh. It helps them with halacha, Mishnayos and Gemara for their whole lives, skills that in a classroom could take years.</p></div>
+ <div class="three" style="margin-top:26px">
+  <div style="background:var(--sky)"><h3>English</h3><p>Real books with real toichen: chassidishe stories, biographies, Jewish history and good novels that keep boys reading.</p></div>
+  <div style="background:var(--sun)"><h3>Yiddish</h3><p>So boys in Yiddish class can really advance, from simple picture books with big letters to richer books for the older boys.</p></div>
+  <div style="background:var(--coral);color:#fff"><h3 style="color:#fff">Lashon Kodesh</h3><p style="color:#fff">Boys who start simple Hebrew books in grades 3 and 4 advance incredibly. It helps them with halacha, Mishnayos and Gemara for their whole lives.</p></div>
  </div>
 </div></section>
 
@@ -146,29 +129,7 @@ nav a.l.mob{display:none}
   <div><h3>Recess</h3><p>A warm, inviting place to read during recess, especially when it's cold outside.</p></div>
   <div><h3>A quiet reset</h3><p>A calm corner for a boy who needs a little quiet time before going back to class.</p></div>
  </div>
- <p class="lead2" style="margin:22px 0 0">We are planning set recess times for each class, library periods during the week, and quiet time for boys who need a reset. These are still being worked out, and the details will come soon after the opening.</p>
- <p class="lead2" style="margin:10px 0 0">We may also reach out soon about volunteer positions in the library.</p>
 </div></section>
-<style>
-.strip{background:var(--sun);padding:56px 0 64px;overflow:hidden}
-.strip h2{color:#18204a}
-.strip p{color:#18204a;font-size:18px;margin:8px 0 26px;max-width:38em}
-.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px}
-.row figure{flex:0 0 auto;width:min(240px,62vw);margin:0;scroll-snap-align:start;background:#fff;padding:10px 10px 14px;border-radius:18px;box-shadow:0 10px 24px #18204a26}
-.row figure:nth-child(odd){rotate:-2deg}.row figure:nth-child(even){rotate:2deg}
-.row img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
-.row figcaption{font:800 16px "Baloo 2",sans-serif;color:#18204a;text-align:center;margin-top:8px}
-</style>
-<section data-view="home" class="strip"><div class="w">
- <h2>Our readers</h2>
- <p>Boys at our cheder with their library books.</p>
- <div class="row" id="row"></div>
-</div></section>
-<section data-view="home" class="giveband"><div class="w">
- <div><h2>Support Zalman's Library</h2><p>Every gift puts good books into our boys' hands for years to come. Give in honour of a simcha, or l'iluy nishmas someone dear, and we'll put your dedication inside. Every gift, of any amount, gets an official tax receipt from the Cheder.</p></div>
- <div class="gb"><a class="btn sun" href="#give">Donate</a><a class="btn white" href="#wishlist">Sponsor a book</a></div>
-</div></section>
-<style>.giveband{background:var(--coral);color:#fff;padding:56px 0}.giveband .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}.giveband .w>div:first-child{flex:1 1 420px}.giveband p{font-size:18px;margin:10px 0 0;max-width:38em}.gb{display:flex;flex-wrap:wrap;gap:12px}</style>
 <section data-view="home" class="go6"><div class="w">
  <h2>Be part of Zalman's Library</h2>
  <div class="cards6">
@@ -188,13 +149,14 @@ nav a.l.mob{display:none}
 .hero h1{font-size:clamp(40px,6.4vw,70px);font-weight:800}
 .hero h1 em{font-style:normal;color:var(--sun)}
 .hero p{font-size:19px;max-width:32em;opacity:.95;margin:16px 0 0}
-.hero p.why25{font-size:16px;margin-top:10px;opacity:.9}.hero p.why25 a{color:var(--sun);font-weight:800}
-.hero p.yearend{font-size:16px;margin-top:10px;background:#2fbf9b33;border-radius:12px;padding:8px 14px;display:inline-block}
-.hero p.goal{margin-top:12px;font-size:18px;background:#ffffff1f;display:inline-block;padding:6px 14px;border-radius:12px}
-.cd{display:flex;gap:10px;margin:24px 0}
+.facts{margin:20px 0 0;background:#ffffff17;border-radius:18px;padding:4px 18px;max-width:560px}
+.facts>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px 0}.facts>div+div{border-top:1px solid #ffffff26}
+.facts dt{font-weight:800;font-size:15px;color:var(--sun);padding-top:4px}.facts dd{margin:0}
+.facts b{display:block;font:800 21px/1.25 "Baloo 2",sans-serif}.facts span{display:block;font-size:16px;line-height:1.4;opacity:.92}.facts a{color:var(--sun);font-weight:800}
+.cd{display:flex;gap:10px;margin:10px 0 20px;min-height:58px}
 .cd div{background:#fff;color:var(--blue);border-radius:16px;padding:8px 0;width:76px;text-align:center}
-.cd b{display:block;font:800 30px/1 "Baloo 2",sans-serif}.cd span{font-size:12px;font-weight:700;text-transform:none}
-.cdl{font-weight:700;font-size:15px;opacity:.9}
+.cd b{font-variant-numeric:tabular-nums!important;display:block;font:800 30px/1 "Baloo 2",sans-serif}.cd span{font-size:12px;font-weight:700;text-transform:none}
+.cdl{margin-top:20px;font-weight:700;font-size:15px;opacity:.9}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .shelves svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px #0004)}
 .pics{position:relative;max-width:520px;margin-inline:auto;width:100%}
@@ -209,9 +171,11 @@ nav a.l.mob{display:none}
   <span class="tag">Expansion Campaign 5787 · תשפ״ז</span>
   <h1>Zalman's Library <em>is expanding</em></h1>
   <p>More room to read, with space for a whole class. Hundreds of new books. New Yiddish and Hebrew sections.</p>
-  <p class="goal"><b>Goal: $25,000</b> · Sunday to Thursday, December 27–31, 2026<br><bdi dir="rtl" lang="he">י״ז–כ״א טבת תשפ״ז</bdi></p>
-  <p class="why25">Every book we plan to buy is on our <a href="#wishlist">wish list</a>, chosen title by title. Together with the furniture for the new reading room, it adds up to more than $25,000. $25,000 is our goal for now, and with Hashem's help we'll keep growing the library from there.</p>
-  <p class="yearend">🧾 <b>Make it your year-end gift.</b> The campaign ends December 31, so your donation counts for the 2026 tax year, with an official tax receipt from the Cheder.</p>
+  <dl class="facts">
+   <div><dt>Goal</dt><dd><b>$25,000</b><span>For the books on our <a href="#wishlist">wish list</a> and furniture for the new room. Together they cost more than this, so with Hashem's help we'll keep growing.</span></dd></div>
+   <div><dt>When</dt><dd><b>December 27–31</b><span>Sunday to Thursday, <bdi dir="rtl" lang="he">י״ז–כ״א טבת תשפ״ז</bdi></span></dd></div>
+   <div><dt>Year-end</dt><dd><b>Counts for 2026</b><span>Give by December 31 and you'll get an official 2026 tax receipt from the Cheder.</span></dd></div>
+  </dl>
   <div class="cdl" id="cdl">Campaign starts Sunday, December 27</div>
   <div class="cd" id="cd" aria-live="polite"></div>
   <div class="row"><a class="btn sun" href="#give">Donate now</a><a class="btn white" href="#wishlist">Sponsor a book from our wish list</a></div>
@@ -270,8 +234,8 @@ nav a.l.mob{display:none}
 .tier .btn{background:#18204a;color:#fff;align-self:flex-start;box-shadow:none}
 </style>
 <section data-view="campaign" id="give"><div class="w">
- <h2>Choose how to give</h2>
- <p class="lead2">Every gift can be dedicated in honour or in memory of someone you love. We'll put your dedication inside the book.</p>
+ <h2>Fill our shelves</h2>
+ <p class="lead2">Help us buy the new books. Dedicate your gift in honour or in memory of someone you love, and we'll put your dedication inside the book.</p>
  <p class="receipt">🧾 Every gift, of any amount, gets an official tax receipt from Shmuel Zahavy Cheder Chabad.</p>
  <div class="tiers" id="tiers"></div>
 </div></section>
@@ -496,7 +460,7 @@ footer h2{font-size:clamp(26px,3.6vw,36px)}footer p{margin:6px 0 0;opacity:.85}
 <footer><div class="w">
  <img src="img/logo.png" alt="Cheder Chabad logo">
  <div><h2>Every book opens a door.</h2><p>Zalman's Library · Shmuel Zahavy Cheder Chabad<br>148 Thornridge Drive, Thornhill, Ontario L4J 1E3 · 905-764-8721<br><a href="mailto:office@chederchabad.com">office@chederchabad.com</a> · <a href="https://www.chederchabad.com/">chederchabad.com</a></p></div>
- <a class="btn sun" href="#give">Donate now</a>
+ 
 </div></footer>
 <style>
 .modal{position:fixed;inset:0;background:#0b1030b3;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
@@ -557,8 +521,6 @@ const PAL=['#ff6b57','#ffc83d','#2fbf9b','#4aa3ff','#8e5bd6','#ff9f43','#ff7eb6'
 
 
 // photo strip
-{const P=['p1','p2','p4','p5','p3'];
- $('row').innerHTML=P.map(s=>`<figure><img src="img/${s}.webp" alt="A boy holding library books" loading="lazy"></figure>`).join('');}
 
 // countdown
 function tick(){const now=new Date();let t,l;
