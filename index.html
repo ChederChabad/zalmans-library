@@ -199,11 +199,18 @@ nav a.l.mob{display:none}
 .ms div:last-child{transform:translateX(-100%);text-align:end}.ms div:last-child::before{margin-inline:auto 0}
 @media(max-width:640px){.ms{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ms div{position:static;transform:none!important;width:auto;text-align:start!important}.ms div::before{display:none}}
 .donors{background:var(--card);padding:56px 0}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}
-.dn{display:flex;gap:12px;align-items:center;background:light-dark(#eef3ff,#232c5c);border-radius:18px;padding:12px 14px}
-.dn img,.dn .dc{width:42px;height:62px;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:0 2px 6px #0003;flex:none}
-.dn .dc{display:grid;place-items:center;font-size:22px;background:var(--sun);border-radius:50%;width:44px;height:44px;box-shadow:none}
-.dn b{display:block;font-size:16px}.dn .da{display:block;font:800 18px 'Baloo 2',sans-serif;color:var(--coral)}.dn small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:24px}
+.dn{display:flex;flex-direction:column;background:light-dark(#eef3ff,#232c5c);border-radius:24px;overflow:hidden;text-align:center;box-shadow:0 6px 18px #18204a1f}
+.dp{background:var(--c);height:190px;display:grid;place-items:center;padding:16px}
+.dp img{height:158px;max-width:86%;object-fit:contain;border-radius:4px 8px 8px 4px;filter:drop-shadow(0 10px 14px #0006);transform:rotate(-3deg);transition:transform .25s}.dn:hover .dp img{transform:rotate(0) scale(1.05)}
+.dbk{width:112px;height:156px;background:#18204a;color:#fff;border-radius:4px 10px 10px 4px;padding:14px 10px;display:grid;place-items:center;font:800 15px/1.2 "Baloo 2",sans-serif;box-shadow:inset 6px 0 0 #ffffff26,0 10px 18px #0005;transform:rotate(-3deg);overflow:hidden;overflow-wrap:break-word}
+.dic svg{width:112px;height:112px}.dic i{font:normal 92px/1 sans-serif;color:#fff}
+.di{padding:16px 14px 20px;display:flex;flex-direction:column;align-items:center;flex:1}
+.di b{font:800 22px/1.15 "Baloo 2",sans-serif}.di small{color:var(--mute);font-size:14px;margin-top:6px}
+.di strong{font-size:17px;line-height:1.25;margin-bottom:12px;color:light-dark(#2b3a8c,#ffd873)}
+.di .da{margin-top:auto;background:var(--coral);color:#fff;border-radius:999px;padding:5px 18px;font:800 20px/1.3 "Baloo 2",sans-serif}
+.dmore{grid-column:1/-1;justify-self:center}
+@media(max-width:520px){.dgrid{grid-template-columns:1fr 1fr;gap:12px}.dp{height:150px;padding:10px}.dp img{height:126px}.dbk{width:88px;height:124px;font-size:12px;padding:6px 6px 6px 10px}.dic svg{width:84px;height:84px}.di{padding:12px 10px 16px}.di b{font-size:18px}.di strong{font-size:15px}.di .da{font-size:17px;padding:4px 14px}}
 .sp{display:inline-block;background:#2fbf9b;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-bottom:6px}
 .dempty{color:var(--mute);font-size:18px}
 </style>
@@ -530,13 +537,35 @@ const tkey=t=>String(t||'').toLowerCase().replace(/^.*?sponsor:\s*/,'').replace(
 function sureBook(t){const q=tkey(t);if(!q)return null;const e=W.filter(b=>tkey(b.t)===q);if(e.length)return e[0];if(q.length<6)return null;const s=W.filter(b=>tkey(b.t).startsWith(q));return s.length===1?s[0]:null}
 // "Sponsor a shelf" -> "Sponsored a shelf"
 const didWhat=(b,t)=>{if(b)return 'Sponsored: '+b.t;const m=t.match(/^(sponsor|dedicate|furnish)(?:ed)?\s+(.*)$/i);return m?{s:'Sponsored',d:'Dedicated',f:'Furnished'}[m[1][0].toLowerCase()]+' '+m[2]:'Sponsored '+t};
-function dcard(d){const b=d.b,im=b&&(b.img||(b.ci!=null&&WCOV[b.ci]));return `<div class="dn">${b?(im?`<img src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}">`:`<div class="dc">📘</div>`):`<div class="dc">♥</div>`}<div><b>${esc(d.n)}</b><span class="da">${fmtC(d.a)}</span>${d.bt?`<small>${esc(didWhat(b,d.bt))}</small>`:''}</div></div>`}
+// just the book's name, for the sponsors wall: no publisher, author, edition or volume-count details
+const SHORT={"On Your Walls": "On Your Walls, O Jerusalem", "Crack It! Vol. 2": "Crack It! Vol. 2", "The Way It Was: During the Great": "The Way It Was: The Great Depression", "Jewish Fact Finder": "Jewish Fact Finder", "Every Man a Slave": "Every Man a Slave", "Shattered Worlds": "Shattered Worlds", "The Lion: A Novel": "The Lion", "Shuey the Sharpshooter": "Shuey the Sharpshooter", "A Classic Trio 2": "A Classic Trio 2", "A Classic Trio, Part 1": "A Classic Trio 1", "Know Navi Vol. 2": "Know Navi Vol. 2", "Know Navi Vol. 3": "Know Navi Vol. 3", "Story a Day: -1-": "Story a Day: Tishrei–Cheshvan", "Story a Day: -3-": "Story a Day: Shevat–Adar", "Tell Me a Tale: 8": "Tell Me a Tale", "In the Shadow of the Kremlin": "In the Shadow of the Kremlin", "You're Joking!": "You're Joking!", "Living Shabbos for Children 2": "Living Shabbos for Children 2", "Amazing Stories of Ancient": "Amazing Stories of Ancient Times", "The Eternal Light Hard Cover Volume #3": "The Eternal Light 3", "Yiddish Pen Pal Book, A Gvir": "A Gvir fun a Shmek Tabak", "Yiddish Pen Pal Book, Tzedakah": "Tzedakah Brengt Bracha", "מול סערות": "מול סערות וגלים", "סיפורי התורה שלי 5": "סיפורי התורה שלי", "סדרת הנשיאים – אדמו\"ר הריי": "תפילה חמה בקור המקפיא", "Jewish Valor Series: Yeshivah": "Yeshivah Under Fire", "A Legacy of Leaders": "A Legacy of Leaders", "Klonimus, Part One": "Klonimus", "Gedolei Hadoros #1": "The Baal Shem Tov", "Early Chassidic Personalities": "Early Chassidic Personalities", "Stories Of Tzaddikim #2": "Nachum Ish Gamzu", "Stories Of Tzaddikim #3": "Choni HaMe'agel", "Stories Of Tzaddikim #5": "The Rug Merchant", "Stories of Tzaddikim Book 1": "The Wise Man and the Merchant", "Stories of Tzaddikim Book 4": "Hashem the Guarantor", "Stories MY Grandfather Told ME - B": "Stories My Grandfather Told Me: Bamidbar", "Stories MY Grandfather Told ME - V": "Stories My Grandfather Told Me: Vayikra", "Stories MY Grandfather Told ME -d": "Stories My Grandfather Told Me: Devarim","Avner Gold – Strasbourg":"Strasbourg Saga","OLOMEINU-1":"Olomeinu Stories for All Year","1,001 Questions":"1,001 Questions & Answers","Moshe's Candle (ed":"Moshe's Candle","Rebbe Middos, Yiddish Book 2":"Rebbe Middos 2","Rebbe Middos Book & CD":"Rebbe Middos 1","Adventures of the Levy":"Adventures of the Levy Family","סט אגדות חז":"אגדות חז\"ל"};
+function shortT(t){const k=Object.keys(SHORT).find(k=>t.startsWith(k));if(k)return SHORT[k];
+ const H=/[\u0590-\u05FF]/;let s=t;
+ if(/[A-Za-z]{3}/.test(t)){
+  s=s.split(/\s*\|\s*/)[0].replace(/\s*\{[^}]*\}|\s*\([^()]*\)/g,'').replace(/\s*,\s*(Softcover|Hardcover|Book and CD)$/i,'');
+  let p=s.split(/\s+–\s*/);const i=p.findIndex((x,n)=>n&&H.test(x));if(i>0)p=p.slice(0,i);
+  p=p.filter((x,n)=>!n||/^vol\.?\s*\d/i.test(x)||/^\d$/.test(x)||(/^(Yamim Tovim|Otzar HaChassidim)/.test(p[0])&&n===1));
+  s=p.join(' ').replace(/\s+by\s+(Rabbi\s+)?[A-Z][^,:]*$/,'').replace(/\bVolume (\d)/,'Vol. $1').replace(/\s+-\s+(Vol)/,' $1')
+   .replace(/\s+(Set of \d Books|\d-Volume Set|(series )?vols? \d.*\d)$/i,'').replace(/,?\s*#\d[–-]\d$/,'').replace(/ series$/,'')
+   .replace(/,\s*(?!(The|And|Vol|A|In|Of)\b)(Rabbi\s+)?(([A-Z]\.){1,3}|[A-Z][\w’']*\.?)(\s+([A-Z][\w’']*\.?|[A-Z]\.)){1,3}$/,'').replace(/-Yiddish Edition/,'').replace(/ H \/ C$/,'');
+  const c=s.indexOf(':');if(c>9&&s.length>42)s=s.slice(0,c);
+  if(/ \/ /.test(s)&&s.length>42)s=s.split(' / ')[0];
+ }else s=s.replace(/^סט\s+/,'').replace(/\s*\+\s*דיסק.*$/,'').replace(/,?\s*כריכה קשה/,'').replace(/\s+-\s+(סט\s+)?\d+\s+(כרכים|חלקים).*$/,'').replace(/\s+-\s+(מנוקד|הוצאה|מהדורה).*$/,'').replace(/,\s*\d+\s+(כרכים|ספרים).*$/,'');
+ return s.replace(/\s+/g,' ').replace(/[\s,;:–-]+$/,'').trim()||t}
+const DC=['#4aa3ff','#ffc83d','#2fbf9b','#ff7eb6','#8e5bd6','#ff9f43'];
+const DICO=[[/couch/i,'couch'],[/chair/i,'chair'],[/table/i,'table'],[/bean bag/i,'bean'],[/wall art/i,'art'],[/room/i,'room'],[/bookcase/i,'case'],[/shelf/i,'shelf'],[/section/i,'star'],[/series/i,'row'],[/a set/i,'stack']];
+let DALL=false;
+function dcard(d,i){const b=d.b,im=b&&(b.img||(b.ci!=null&&WCOV[b.ci])),c=DC[(DONORS.length-1-i)%6],t=b?shortT(b.t):'';
+ const ic=!b&&d.bt&&(DICO.find(x=>x[0].test(d.bt))||[])[1];
+ const pic=im?`<img src="data:image/webp;base64,${im}" alt="">`:b?`<span class="dbk" dir="auto">${esc(t)}</span>`:`<span class="dic">${typeof I==='object'&&I[ic]?I[ic](c):'<i>♥</i>'}</span>`;
+ const w=b?['Sponsored',t]:d.bt?(m=>[m[1],m[2]])(didWhat(0,d.bt).match(/^(\S+)\s+(.*)$/)):['Gave to','the library'];
+ return `<div class="dn" style="--c:${c}"><div class="dp">${pic}</div><div class="di"><b>${esc(d.n)}</b><small>${esc(w[0])}</small><strong dir="auto">${esc(w[1])}</strong><span class="da">${Number.isInteger(d.a)?fmt(d.a):fmtC(d.a)}</span></div></div>`}
 function paintProg(){$('raised').textContent=fmt(RAISED);
 requestAnimationFrame(()=>{$('fill').style.width='calc('+Math.max(Math.min(RAISED/GOAL,1)*100,3)+'% - 12px)'});
 $('bar').setAttribute('aria-valuenow',RAISED);
 $('left').textContent=RAISED>=GOAL?'Goal reached! Thank you!':fmt(GOAL-RAISED)+' to go';
 $('ms').innerHTML=MS.map(([a,l])=>`<div class="${RAISED>=a?'done':''}" style="left:${a/GOAL*100}%"><b>${fmt(a)}</b>${l}</div>`).join('');
-$('dgrid').innerHTML=DONORS.map(dcard).join('');$('dcount').textContent=DONORS.length?`${DONORS.length} sponsor${DONORS.length>1?'s':''} so far. Thank you!`:'';
+$('dgrid').innerHTML=(DALL?DONORS:DONORS.slice(0,24)).map(dcard).join('')+(!DALL&&DONORS.length>24?`<button type="button" class="btn dmore" id="dmore">See all ${DONORS.length} sponsors</button>`:'');if($('dmore'))$('dmore').onclick=()=>{DALL=true;paintProg()};$('dcount').textContent=DONORS.length?`${DONORS.length} sponsor${DONORS.length>1?'s':''} so far. Thank you!`:'';
 const dn=$('donors'),hero=document.querySelector('header[data-view=campaign]');if(dn&&hero&&!hero.hidden)dn.hidden=!DONORS.length}
 paintProg();
 // read the donations sheet (Name, Amount); blank or "anonymous" names count but aren't listed
