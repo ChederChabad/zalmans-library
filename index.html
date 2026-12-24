@@ -205,8 +205,6 @@ nav a.l.mob{display:none}
 .dn .dc{display:grid;place-items:center;font-size:22px;background:var(--sun);border-radius:50%;width:44px;height:44px;box-shadow:none}
 .dn b{display:block;font-size:16px}.dn .da{display:block;font:800 18px 'Baloo 2',sans-serif;color:var(--coral)}.dn small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
 .sp{display:inline-block;background:#2fbf9b;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-bottom:6px}
-.dgrid span{background:light-dark(#eef3ff,#232c5c);border-radius:999px;padding:8px 16px;font-weight:700}
-.dgrid span em{font-style:normal;color:var(--mute);font-weight:600;margin-inline-start:6px}
 .dempty{color:var(--mute);font-size:18px}
 </style>
 <section data-view="campaign" class="prog"><div class="w">
@@ -528,7 +526,9 @@ function bookFor(t){if(!t)return null;const q=t.toLowerCase().trim();return W.fi
 // a book is locked only on a sure match: its full title, or the start of exactly one title
 const tkey=t=>String(t||'').toLowerCase().replace(/^.*?sponsor:\s*/,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').trim();
 function sureBook(t){const q=tkey(t);if(!q)return null;const e=W.filter(b=>tkey(b.t)===q);if(e.length)return e[0];if(q.length<6)return null;const s=W.filter(b=>tkey(b.t).startsWith(q));return s.length===1?s[0]:null}
-function dcard(d){const b=d.b,im=b&&(b.img||(b.ci!=null&&WCOV[b.ci]));return `<div class="dn">${b?(im?`<img src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}">`:`<div class="dc">📘</div>`):`<div class="dc">♥</div>`}<div><b>${esc(d.n)}</b><span class="da">${fmtC(d.a)}</span>${d.bt?`<small>sponsored ${esc(b?b.t:d.bt)}</small>`:''}</div></div>`}
+// "Sponsor a shelf" -> "Sponsored a shelf"
+const didWhat=(b,t)=>{if(b)return 'Sponsored: '+b.t;const m=t.match(/^(sponsor|dedicate|furnish)(?:ed)?\s+(.*)$/i);return m?{s:'Sponsored',d:'Dedicated',f:'Furnished'}[m[1][0].toLowerCase()]+' '+m[2]:'Sponsored '+t};
+function dcard(d){const b=d.b,im=b&&(b.img||(b.ci!=null&&WCOV[b.ci]));return `<div class="dn">${b?(im?`<img src="data:image/webp;base64,${im}" alt="Cover of ${esc(b.t)}">`:`<div class="dc">📘</div>`):`<div class="dc">♥</div>`}<div><b>${esc(d.n)}</b><span class="da">${fmtC(d.a)}</span>${d.bt?`<small>${esc(didWhat(b,d.bt))}</small>`:''}</div></div>`}
 function paintProg(){$('raised').textContent=fmt(RAISED);
 requestAnimationFrame(()=>{$('fill').style.width='calc('+Math.max(Math.min(RAISED/GOAL,1)*100,3)+'% - 12px)'});
 $('bar').setAttribute('aria-valuenow',RAISED);
