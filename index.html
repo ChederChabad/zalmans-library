@@ -260,7 +260,7 @@ details p{margin:0 0 18px}
 <section data-view="campaign" id="faq"><div class="w">
  <h2>Questions</h2>
  <details><summary>Which books will you buy?</summary><p>Books for ages 7–14 from frum publishers such as Kehot, Hachai, Feldheim and ArtScroll: chassidishe stories, the lives of Tannaim, Amoraim and Rishonim, Tanach and Midrash, kosher Jewish history and good novels, in English, Hebrew and Yiddish. You can see every book on our <a href="#wishlist">wish list</a>.</p></details>
- <details><summary>Can I dedicate my gift?</summary><p>Yes. Write the name in the "In Honour of" or "In Memory of" box when you give, and we'll put it inside the book.</p></details>
+ <details><summary>Can I dedicate my gift?</summary><p>Yes. When you choose your gift, write the dedication exactly how you want it to appear, including your names. For example: "Donated by Rabbi Dovid and Sara Cohen, in honour of Mendel's birthday."</p></details>
  <details><summary>What if a book I want is already sponsored?</summary><p>Your gift still goes to the library. We'll use it for the next book on the list, or for extra copies of the books kids love most.</p></details>
  <details><summary>Can I dedicate books for a simcha?</summary><p>Yes! A book dedication is a beautiful way to mark a birthday, bar mitzvah, siyum or any special occasion. Choose a book or a level and write the occasion in your dedication.</p></details>
  <details><summary>Do you accept used books?</summary><p>Yes. The library gladly accepts gently used books that fit our standards, from members and friends. Please bring them to the office.</p></details>
@@ -453,12 +453,13 @@ html.emb .note{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 120px);tra
 html.emb .note.on{opacity:1;pointer-events:auto}
 html.emb nav{position:relative}
 
-.box{background:var(--card);color:var(--ink);border-radius:26px;max-width:480px;width:100%;padding:28px;box-shadow:0 24px 60px #0006}
+.box{max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);border-radius:26px;max-width:480px;width:100%;padding:28px;box-shadow:0 24px 60px #0006}
 .box small{font-weight:800;color:var(--coral)}
 .box h3{font-size:26px;margin:4px 0 6px}
 .box .amt{font:800 40px/1 "Baloo 2",sans-serif;color:var(--blue);margin:6px 0 14px}
 .box label{display:block;font-weight:800;margin:6px 0 6px}
 .box input{width:100%;min-height:48px;border-radius:14px;border:2px solid light-dark(#d5ddf5,#2c3768);background:var(--bg);color:var(--ink);padding:0 14px;font:16px Nunito,sans-serif}
+.box textarea{display:block;width:100%;border-radius:14px;border:2px solid light-dark(#d5ddf5,#2c3768);background:var(--bg);color:var(--ink);padding:10px 14px;font:16px/1.4 Nunito,sans-serif;resize:vertical}.box .dhelp{margin:0 0 8px;font-size:15px;line-height:1.35}
 .box ol{padding-inline-start:20px;margin:14px 0;font-size:15px}
 .box .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .box .go{background:var(--coral);color:#fff}.box .x{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line,#d5ddf5)}
@@ -466,7 +467,8 @@ html.emb nav{position:relative}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
  <small>You're sponsoring</small><h3 id="mt"></h3><div class="amt" id="ma"></div>
  <label for="ded">Dedication (optional)</label>
- <input id="ded" maxlength="80" placeholder="e.g. In honour of Mendel's bar mitzvah">
+ <p class="dhelp" id="dhelp"></p>
+ <textarea id="ded" rows="3" maxlength="200" aria-describedby="dhelp" placeholder="e.g. Donated by Rabbi Dovid and Sara Cohen, in honour of Mendel's birthday"></textarea>
  <ol id="msteps"></ol>
  <div class="acts"><a class="btn go" id="mgo" href="#" target="_blank" rel="noopener">Continue to donate</a><button class="btn x" id="mx" type="button">Cancel</button></div>
 </div></div>
@@ -714,13 +716,17 @@ const VID=(()=>{const n=()=>Math.random().toString(36).slice(2,12).padEnd(10,'0'
 function sendPick(){try{const b=cur&&W.find(b=>'Sponsor: '+b.t===cur.what);if(!b||!b.amt)return;const d=JSON.stringify({t:b.t,a:b.amt,v:VID});fetch(PICK_URL,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',body:d}).catch(()=>{})}catch{}}
 const isTaken=w=>/^Sponsor: /.test(w)&&W.some(b=>b.spons&&'Sponsor: '+b.t===w);
 const tellTaken=()=>{const n=$('note');n.textContent='Someone just sponsored that book. Please choose another one. Thank you!';n.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>n.classList.remove('on'),6000)};
-const note=()=>"Zalman's Library – "+cur.what+($('ded').value.trim()?" – "+$('ded').value.trim():"");
+const ded=()=>$('ded').value.replace(/\s+/g,' ').trim();
+const note=()=>"Zalman's Library – "+cur.what+(ded()?" – "+ded():"");
+// where the dedication will appear: inside a book, or on a plaque, tag or sign
+const dedWhere=w=>/shelf|bookcase|chair|couch|table$/i.test(w)&&!/^Sponsor: /.test(w)?'on the plaque':/bean bag$/i.test(w)?'on the tag':/wall art$/i.test(w)?'on the frame':/^(Dedicate|Furnish)/.test(w)?'on the sign':'in the book';
 const link=()=>!DONATE_URL?'#':(AMOUNT_PARAM&&cur.amt?DONATE_URL+(DONATE_URL.includes('?')?'&':'?')+AMOUNT_PARAM+'='+cur.amt:DONATE_URL);
 document.addEventListener('click',e=>{const a=e.target.closest('.give');if(!a)return;e.preventDefault();
  if(isTaken(a.dataset.what)){draw();tellTaken();return}
  cur={what:a.dataset.what,amt:+a.dataset.amt||0};
  $('mt').textContent=cur.what.replace(/^Sponsor: /,'');$('ma').textContent=cur.amt?fmtC(cur.amt)+' CAD':'Any amount';
  $('msteps').innerHTML='<li>Press Continue. We copy the details for you and open our secure donation page.</li><li>Press <b>Donate now</b>. In "Full name", type <b>your name, not your email</b> (autofill sometimes mixes them up). It goes on your tax receipt and our sponsors list.</li><li><b>Paste into the "Message or dedication" box</b> so we know what your gift is for.</li>'+(cur.amt?`<li>On the next step, enter <b>${fmtC(cur.amt)}</b>.</li>`:'<li>On the next step, enter any amount you like.</li>');
+ $('dhelp').innerHTML='Write here <b>exactly how you want it to appear '+dedWhere(cur.what)+'</b>, including your names.';
  $('mgo').href=link();$('modal').classList.add('on');$('ded').focus()});
 $('ded').addEventListener('input',()=>{$('mgo').href=link()});
 $('mgo').addEventListener('click',async e=>{const n=$('note');
