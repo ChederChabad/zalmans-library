@@ -62,6 +62,11 @@ nav a.l.mob{display:none}
 .ahero h1{font-size:clamp(44px,7vw,78px);font-weight:800}.ahero h1 em{font-style:normal;color:var(--sun)}
 .ahero p{font-size:19px;max-width:32em;opacity:.95;margin:14px 0 22px}
 .ahero p.inmem{font:800 clamp(21px,2.6vw,28px)/1.2 "Baloo 2",sans-serif;margin:8px 0 0;opacity:1}.ahero a.exp{display:inline-block;background:#ffffff1c;border:2px solid var(--sun);border-radius:16px;padding:10px 16px;margin:0 0 22px;color:#fff;font-size:17px;text-decoration:none}.ahero a.exp b{color:var(--sun)}
+.ahero .zgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"h p" "b p";grid-template-rows:auto 1fr;align-items:start;column-gap:52px;row-gap:0}
+.zhead{grid-area:h}.zbody{grid-area:b}.zbody p{font-size:18px;line-height:1.6;margin:16px 0 0}.zbody a.exp{margin-top:24px}
+.zbody p.zq{font:700 21px/1.4 "Baloo 2",sans-serif;color:var(--sun);opacity:1;margin-top:20px}
+.zpics{grid-area:p;display:grid;grid-template-columns:1fr 1fr;gap:14px}.zpics img{width:100%;height:auto;display:block;border-radius:22px;border:6px solid #fff;box-shadow:0 14px 30px #0004}.zpics .z1{grid-column:1/-1}
+@media(max-width:860px){.ahero .zgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "b"}.zpics{margin:26px 0 10px;gap:10px}.zpics img{border-width:4px}}
 .ahero .row2{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.ahero .w{grid-template-columns:minmax(0,1fr)}.logos span{height:84px}.logos img{height:64px}}
 .vis{background:var(--deep);color:#fff;padding:56px 0}
@@ -90,16 +95,21 @@ nav a.l.mob{display:none}
 .soon{color:var(--mute);font-style:italic}
 @media(max-width:760px){.two2{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header data-view="home" class="ahero"><div class="w">
- <div>
+<header data-view="home" class="ahero"><div class="w zgrid">
+ <div class="zhead">
   <div class="logos"><span><img src="img/logo.png" alt="Shmuel Zahavy Cheder Chabad logo"></span><span><img src="img/zlogo.webp" alt="Zalman's Library logo"></span></div>
   <h1>Zalman's <em>Library</em></h1>
-  <p class="inmem">The library of Shmuel Zahavy Cheder Chabad, in memory of Zalman Borenstein, OBM</p>
-  <p>The library was founded by our then Menahel, Rabbi Bard-Wigdor, in honour and in memory of Zalman, a 4th-grade student at our cheder. It has slowly grown to about 700 titles today.</p>
+  <p class="inmem">The library of Shmuel Zahavy Cheder Chabad, in memory of Zalman Borenstein a”h</p>
+ </div>
+ <div class="zpics"><img class="z1" src="img/zalman1.webp" alt="Zalman Borenstein, smiling" width="900" height="1125"><img src="img/zalman2.webp" alt="Zalman reading Vedibarta Bam" width="640" height="716"><img src="img/zalman3.webp" alt="Zalman laughing" width="640" height="716"></div>
+ <div class="zbody">
+  <p>Zalman Borenstein a”h was a student of Cheder Chabad Toronto. He was a bright, lively, and kindhearted boy with a contagious smile, a sharp mind, and an extraordinary love for Torah and mitzvos. Proud to be a young Shliach of the Rebbe, he loved helping others and inspiring them to do mitzvos.</p>
+  <p>A gifted learner, Zalman excelled in the Chidon Sefer Hamitzvos, and even throughout his illness, his love for learning never wavered. His unwavering emunah, positive spirit, and belief in <em>Tracht Gut Vet Zein Gut</em> continue to inspire us.</p>
+  <p class="zq">Zalman was an avid reader, always with a book in his schoolbag. How fitting that a library in the very Cheder where Zalman learned carries his name, inspiring other children to share his love of Torah.</p>
+  <p>The library was founded by our then Menahel, Rabbi Bard-Wigdor, in honour and in memory of Zalman. It has slowly grown to about 700 titles today.</p>
   <a class="exp" href="#campaign"><b>We're in the middle of a big expansion!</b> See&nbsp;more&nbsp;→</a>
   <div class="row2"><a class="btn sun" href="#give">Donate</a><a class="btn white" href="#library">Browse our shelves</a></div>
  </div>
- <div class="pics"><img class="big" src="img/hero.webp" alt="A boy reading a library book at his desk"><img class="sm" src="img/read2.webp" alt="A child turning the pages of a picture book"></div>
 </div></header>
 <section data-view="home" class="vis" id="purpose"><div class="w">
  <h2>Why a library? Because reading builds language.</h2>
